@@ -42,7 +42,7 @@ Skip adding the remote if `origin` is already configured correctly.
 ## After the first push
 
 - Check that README images display and example/download links work.
-- Let the **Checks** workflow run. It configures scientific/export/Qt tests on
+- Start the **Checks** workflow manually. It configures scientific/export/Qt tests on
   Linux, macOS, and Windows, plus a wheel/source build. Local validation does not
   replace seeing the first hosted CI result.
 - Keep the repository and issue URLs in `pyproject.toml` current if the repository moves.

@@ -21,12 +21,12 @@ Get-FileHash .\Surfaces-0.1.0-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 The checksum checks file integrity; it is not a code signature. Artifacts are
-retained for 30 days. GitHub sign-in is required for artifact downloads. The
+retained for 7 days. GitHub sign-in is required for artifact downloads. The
 workflow does not publish a GitHub Release.
 
 ## Build and verify
 
-The workflow builds on Windows Server 2025 x64 after relevant changes or via
+The workflow builds on Windows Server 2025 x64 when you select
 **Run workflow**. It freezes the app with PyInstaller and compiles the setup
 executable with Inno Setup 6. Before upload it installs into an isolated test
 directory, starts the packaged Qt window, renders the default slab, tests ASE

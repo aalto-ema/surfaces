@@ -1,10 +1,17 @@
 name: Checks
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '*.py'
+      - 'tests/**'
+      - '.github/workflows/ci.yml'
+      - 'src/**'
+      - 'pyproject.toml'
+      - 'examples/**'
+      - 'tools/**'
+      - 'MANIFEST.in'
 
 permissions:
   contents: read
@@ -21,13 +28,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: ubuntu-latest
-            python: '3.11'
-          - os: macos-latest
-            python: '3.13'
-          - os: windows-latest
-            python: '3.13'
+        include: >-
+          ${{ fromJSON(github.event_name == 'workflow_dispatch'
+            && '[{"os":"ubuntu-latest","python":"3.11"},
+                 {"os":"macos-latest","python":"3.13"},
+                 {"os":"windows-latest","python":"3.13"}]'
+            || '[{"os":"ubuntu-latest","python":"3.11"}]') }}
     env:
       QT_QPA_PLATFORM: offscreen
       PYTEST_QT_API: pyside6
@@ -55,6 +61,7 @@ jobs:
         run: python -m pytest -v -s
 
   package:
+    if: github.event_name == 'workflow_dispatch'
     name: Build distributions
     runs-on: ubuntu-latest
     timeout-minutes: 10
